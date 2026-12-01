@@ -1,0 +1,21 @@
+name: Brainpod paws-create
+
+on:
+  push:
+    branches: ["main", "brainpod/onboarding-paws-create"]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    runs-on: "ubuntu-latest"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: brainpodnl/actions/build@v1
+        with:
+          pod: paws-create
+          api-url: https://api.test.brainpod.io
+          registry: registry.test.brainpod.io
