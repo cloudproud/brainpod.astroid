@@ -1,0 +1,21 @@
+name: Brainpod pumas-help
+
+on:
+  push:
+    branches: ["main", "brainpod/onboarding-pumas-help"]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ["self-hosted","brainpod-local-d6495b4d"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: brainpodnl/actions/build@v1
+        with:
+          pod: pumas-help
+          api-url: http://api.brainpod.localhost
+          registry: registry.brainpod.localhost
